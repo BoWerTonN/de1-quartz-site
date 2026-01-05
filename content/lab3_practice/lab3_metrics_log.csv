@@ -1,0 +1,9 @@
+run_id;query;representation;files_read;input_size_bytes;shuffle_read_bytes;shuffle_write_bytes;notes;timestamp
+r1;Q1;row;3;0;29081;29081;Top Transitions Row (Cached);26/12/2025 18:47
+r1;Q1;column;3;154624;26521;26521;Top Transitions Col (Parquet);26/12/2025 18:47
+r1;Q2;row;3;0;59;59;Daily GMV Row (Cached);26/12/2025 18:47
+r1;Q2;column;3;154624;483;483;Daily GMV Col (Parquet);26/12/2025 18:47
+r1;Q3;row;3;0;1832;1832;Heavy Grouping Row (Cached);26/12/2025 18:47
+r1;Q3;column;3;154624;1832;1832;Heavy Grouping Col (Parquet);26/12/2025 18:47
+r1;Join;normal;;;;Not executed;;
+r1;Join;broadcast;3;154624;0;0;Broadcast Join (No Shuffle);26/12/2025 18:47

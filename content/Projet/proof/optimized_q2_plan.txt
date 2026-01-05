@@ -1,0 +1,8 @@
+AdaptiveSparkPlan isFinalPlan=false
++- Sort [nutriscore_grade#1943 ASC NULLS FIRST], true, 0
+   +- Exchange rangepartitioning(nutriscore_grade#1943 ASC NULLS FIRST, 200), ENSURE_REQUIREMENTS, [plan_id=1648]
+      +- HashAggregate(keys=[nutriscore_grade#1943], functions=[avg(kcal_100g#1945)], output=[nutriscore_grade#1943, avg_kcal#1996])
+         +- Exchange hashpartitioning(nutriscore_grade#1943, 200), ENSURE_REQUIREMENTS, [plan_id=1645]
+            +- HashAggregate(keys=[nutriscore_grade#1943], functions=[partial_avg(kcal_100g#1945)], output=[nutriscore_grade#1943, sum#2003, count#2004L])
+               +- Project [nutriscore_grade#1943, kcal_100g#1945]
+                  +- FileScan parquet [nutriscore_grade#1943,kcal_100g#1945,created_year_month#1949] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/home/daryl/Data_Engineering/Projet/outputs/silver_opt], PartitionFilters: [], PushedFilters: [], ReadSchema: struct<nutriscore_grade:string,kcal_100g:double>

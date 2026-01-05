@@ -1,0 +1,8 @@
+2025-12-26 15:06:30.729393
+
+AdaptiveSparkPlan isFinalPlan=false
++- InMemoryTableScan [id#17, category#18, value#19, text#20]
+      +- InMemoryRelation [id#17, category#18, value#19, text#20], StorageLevel(disk, memory, deserialized, 1 replicas)
+            +- Union
+               :- FileScan csv [id#17,category#18,value#19,text#20] Batched: false, DataFilters: [], Format: CSV, Location: InMemoryFileIndex(1 paths)[file:/home/daryl/Data_Engineering/lab1_practice/lab1_dataset_a.csv], PartitionFilters: [], PushedFilters: [], ReadSchema: struct<id:int,category:string,value:double,text:string>
+               +- FileScan csv [id#42,category#43,value#44,text#45] Batched: false, DataFilters: [], Format: CSV, Location: InMemoryFileIndex(1 paths)[file:/home/daryl/Data_Engineering/lab1_practice/lab1_dataset_b.csv], PartitionFilters: [], PushedFilters: [], ReadSchema: struct<id:int,category:string,value:double,text:string>

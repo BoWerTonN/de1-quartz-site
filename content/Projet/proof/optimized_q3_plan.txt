@@ -1,0 +1,7 @@
+AdaptiveSparkPlan isFinalPlan=false
++- TakeOrderedAndProject(limit=10, orderBy=[count#2026L DESC NULLS LAST], output=[country#1942,count#2026L])
+   +- HashAggregate(keys=[country#1942], functions=[count(1)], output=[country#1942, count#2026L])
+      +- Exchange hashpartitioning(country#1942, 200), ENSURE_REQUIREMENTS, [plan_id=1749]
+         +- HashAggregate(keys=[country#1942], functions=[partial_count(1)], output=[country#1942, count#2032L])
+            +- Project [country#1942]
+               +- FileScan parquet [country#1942,created_year_month#1949] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/home/daryl/Data_Engineering/Projet/outputs/silver_opt], PartitionFilters: [], PushedFilters: [], ReadSchema: struct<country:string>

@@ -1,0 +1,14 @@
+AdaptiveSparkPlan isFinalPlan=false
++- Sort [nutriscore_grade#2220 ASC NULLS FIRST], true, 0
+   +- Exchange rangepartitioning(nutriscore_grade#2220 ASC NULLS FIRST, 200), ENSURE_REQUIREMENTS, [plan_id=2290]
+      +- HashAggregate(keys=[nutriscore_grade#2220], functions=[avg(kcal_100g#2224)], output=[nutriscore_grade#2220, avg_kcal#2062])
+         +- Exchange hashpartitioning(nutriscore_grade#2220, 200), ENSURE_REQUIREMENTS, [plan_id=2287]
+            +- HashAggregate(keys=[nutriscore_grade#2220], functions=[partial_avg(kcal_100g#2224)], output=[nutriscore_grade#2220, sum#2235, count#2236L])
+               +- SortAggregate(key=[product_id#1307], functions=[first(nutriscore_grade#935, false), first(kcal_100g#1310, false)], output=[nutriscore_grade#2220, kcal_100g#2224])
+                  +- Sort [product_id#1307 ASC NULLS FIRST], false, 0
+                     +- Exchange hashpartitioning(product_id#1307, 200), ENSURE_REQUIREMENTS, [plan_id=2282]
+                        +- SortAggregate(key=[product_id#1307], functions=[partial_first(nutriscore_grade#935, false), partial_first(kcal_100g#1310, false)], output=[product_id#1307, first#2241, valueSet#2242, first#2243, valueSet#2244])
+                           +- Sort [product_id#1307 ASC NULLS FIRST], false, 0
+                              +- Project [code#877 AS product_id#1307, nutriscore_grade#935, cast(energy-kcal_100g#966 as double) AS kcal_100g#1310]
+                                 +- Filter atleastnnonnulls(1, code#877)
+                                    +- FileScan parquet [code#877,nutriscore_grade#935,energy-kcal_100g#966] Batched: true, DataFilters: [atleastnnonnulls(1, code#877)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/home/daryl/Data_Engineering/Projet/outputs/bronze], PartitionFilters: [], PushedFilters: [], ReadSchema: struct<code:string,nutriscore_grade:string,energy-kcal_100g:string>

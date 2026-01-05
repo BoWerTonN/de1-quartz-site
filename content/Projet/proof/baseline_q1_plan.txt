@@ -1,0 +1,14 @@
+AdaptiveSparkPlan isFinalPlan=false
++- Sort [created_year_month#2140 ASC NULLS FIRST], true, 0
+   +- Exchange rangepartitioning(created_year_month#2140 ASC NULLS FIRST, 200), ENSURE_REQUIREMENTS, [plan_id=2020]
+      +- HashAggregate(keys=[created_year_month#2140], functions=[count(1)], output=[created_year_month#2140, count#2046L])
+         +- Exchange hashpartitioning(created_year_month#2140, 200), ENSURE_REQUIREMENTS, [plan_id=2017]
+            +- HashAggregate(keys=[created_year_month#2140], functions=[partial_count(1)], output=[created_year_month#2140, count#2106L])
+               +- SortAggregate(key=[product_id#1307], functions=[first(created_year_month#1326, false)], output=[created_year_month#2140])
+                  +- Sort [product_id#1307 ASC NULLS FIRST], false, 0
+                     +- Exchange hashpartitioning(product_id#1307, 200), ENSURE_REQUIREMENTS, [plan_id=2012]
+                        +- SortAggregate(key=[product_id#1307], functions=[partial_first(created_year_month#1326, false)], output=[product_id#1307, first#2143, valueSet#2144])
+                           +- Sort [product_id#1307 ASC NULLS FIRST], false, 0
+                              +- Project [code#877 AS product_id#1307, date_format(cast(created_datetime#881 as timestamp), yyyy-MM, Some(Europe/Paris)) AS created_year_month#1326]
+                                 +- Filter atleastnnonnulls(1, code#877)
+                                    +- FileScan parquet [code#877,created_datetime#881] Batched: true, DataFilters: [atleastnnonnulls(1, code#877)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/home/daryl/Data_Engineering/Projet/outputs/bronze], PartitionFilters: [], PushedFilters: [], ReadSchema: struct<code:string,created_datetime:string>

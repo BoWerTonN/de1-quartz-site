@@ -1,0 +1,7 @@
+run_id;query;phase;files_read;input_size_bytes;shuffle_read_bytes;shuffle_write_bytes;elapsed_ms;notes
+r1;Q1;baseline;1;171861606;;35123;2000;Query 7: 2s. Lecture efficace (1 seul fichier).
+r1;Q1;optimized;664;32086425;;11878;2000;Query 11: 2s. Scan complet (664 fichiers) pour historique global.
+r1;Q2;baseline;1;171861606;;2560;2000;Query 5: 2s. Lecture 1 fichier vs 664 en opti.
+r1;Q2;optimized;664;32086425;;12800;2000;Query 12: 2s. Partitionnement inutile pour filtre Nutriscore.
+r1;Q3;baseline;1;171861606;;178278;1000;Query 9: 1s. Plus rapide que l'optimisé (2s).
+r1;Q3;optimized;664;32086425;;391782;2000;Query 13: 2s. Partitionnement inutile pour filtre Pays.

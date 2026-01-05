@@ -1,0 +1,12 @@
+2025-12-26 18:47:07.016078
+AdaptiveSparkPlan isFinalPlan=false
++- TakeOrderedAndProject(limit=50, orderBy=[n#3572L DESC NULLS LAST], output=[year#3332,month#3333,prev_title#3327,curr_title#3328,n#3572L])
+   +- HashAggregate(keys=[year#3332, month#3333, prev_title#3327, curr_title#3328], functions=[sum(n#3330)], output=[year#3332, month#3333, prev_title#3327, curr_title#3328, n#3572L])
+      +- Exchange hashpartitioning(year#3332, month#3333, prev_title#3327, curr_title#3328, 200), ENSURE_REQUIREMENTS, [plan_id=1366]
+         +- HashAggregate(keys=[year#3332, month#3333, prev_title#3327, curr_title#3328], functions=[partial_sum(n#3330)], output=[year#3332, month#3333, prev_title#3327, curr_title#3328, sum#3684L])
+            +- Project [prev_title#3327, curr_title#3328, n#3330, year#3332, month#3333]
+               +- Filter (isnotnull(type#3329) AND (type#3329 = link))
+                  +- InMemoryTableScan [curr_title#3328, month#3333, n#3330, prev_title#3327, type#3329, year#3332], [isnotnull(type#3329), (type#3329 = link)]
+                        +- InMemoryRelation [prev_title#3327, curr_title#3328, type#3329, n#3330, ts#3331, year#3332, month#3333], StorageLevel(disk, memory, deserialized, 1 replicas)
+                              +- *(1) ColumnarToRow
+                                 +- FileScan parquet [prev_title#3327,curr_title#3328,type#3329,n#3330,ts#3331,year#3332,month#3333] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/home/daryl/Data_Engineering/lab3_practice/outputs/lab3/columnar/..., PartitionFilters: [], PushedFilters: [], ReadSchema: struct<prev_title:string,curr_title:string,type:string,n:int,ts:timestamp>

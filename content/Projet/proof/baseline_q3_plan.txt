@@ -1,0 +1,13 @@
+AdaptiveSparkPlan isFinalPlan=false
++- TakeOrderedAndProject(limit=10, orderBy=[count#2078L DESC NULLS LAST], output=[country#2290,count#2078L])
+   +- HashAggregate(keys=[country#2290], functions=[count(1)], output=[country#2290, count#2078L])
+      +- Exchange hashpartitioning(country#2290, 200), ENSURE_REQUIREMENTS, [plan_id=2508]
+         +- HashAggregate(keys=[country#2290], functions=[partial_count(1)], output=[country#2290, count#2270L])
+            +- SortAggregate(key=[product_id#1307], functions=[first(country#1308, false)], output=[country#2290])
+               +- Sort [product_id#1307 ASC NULLS FIRST], false, 0
+                  +- Exchange hashpartitioning(product_id#1307, 200), ENSURE_REQUIREMENTS, [plan_id=2503]
+                     +- SortAggregate(key=[product_id#1307], functions=[partial_first(country#1308, false)], output=[product_id#1307, first#2307, valueSet#2308])
+                        +- Sort [product_id#1307 ASC NULLS FIRST], false, 0
+                           +- Project [code#877 AS product_id#1307, countries_en#918 AS country#1308]
+                              +- Filter atleastnnonnulls(1, code#877)
+                                 +- FileScan parquet [code#877,countries_en#918] Batched: true, DataFilters: [atleastnnonnulls(1, code#877)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/home/daryl/Data_Engineering/Projet/outputs/bronze], PartitionFilters: [], PushedFilters: [], ReadSchema: struct<code:string,countries_en:string>

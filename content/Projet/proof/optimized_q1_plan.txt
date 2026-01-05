@@ -1,0 +1,7 @@
+AdaptiveSparkPlan isFinalPlan=false
++- Sort [created_year_month#1949 ASC NULLS FIRST], true, 0
+   +- Exchange rangepartitioning(created_year_month#1949 ASC NULLS FIRST, 200), ENSURE_REQUIREMENTS, [plan_id=1502]
+      +- HashAggregate(keys=[created_year_month#1949], functions=[count(1)], output=[created_year_month#1949, count#1975L])
+         +- Exchange hashpartitioning(created_year_month#1949, 200), ENSURE_REQUIREMENTS, [plan_id=1499]
+            +- HashAggregate(keys=[created_year_month#1949], functions=[partial_count(1)], output=[created_year_month#1949, count#1982L])
+               +- FileScan parquet [created_year_month#1949] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/home/daryl/Data_Engineering/Projet/outputs/silver_opt], PartitionFilters: [], PushedFilters: [], ReadSchema: struct<>
